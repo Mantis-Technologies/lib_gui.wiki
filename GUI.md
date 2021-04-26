@@ -44,27 +44,39 @@ For the page order itself:
 # Usage
 * [Table of contents](#table-of-contents)
 
+## From the command line:
+
+#### Shortcuts:
+* Press q to kill the application
+* Press n to advance to the next screen if you are in debug mode
+
+Defaults:
+```lib_gui --gui```
+
+With debug mode on:
+```lib_gui --gui --debug```
+
+## From a script:
+
+Defaults:
 ```python
-from lib_raspi import Rail
-with Rail() as rail:
-    # To move to a pin
-    rail.move_to_pin("home_position_pin_in")
-    # To do a continuous scan (this function is a generator)
-    # pin to start scan at, mm to scan left and right
-    for position in rail.continuous_scan("sample_scan_pin_in", 4):
-        # Take scan here
-        pass
+from lib_gui import GUI
+GUI().run()
 ```
 
-NOTE: for a list of pins, see [MotorBoard](https://github.com/Mantis-Technologies/lib_raspi/blob/master/lib_raspi/rail_api/motor_board.py)
+With debug mode on:
+```python
+from lib_gui import GUI
+GUI(debug=True).run()
+```
+
 
 # Design Choices
 * [Table of contents](#table-of-contents)
-* Over time the motor may slip, so upon failure to reach any pin position the determine_pin_positions will occur again, and the function will be called again
-* Continuous scan is used to move across the sample as you are scanning it. This is because the samples are not uniform, and are ground by a user. The variance in the samples are high, depending on which side of the plants are facing the sun, etc.
-* Positions in ticks are used instead of reference pins to allow for a general speeding up and slowing down using acceleration. This is why we don't just move to a reference pin but move to it's position.
-
-# Hardware
-* [Table of contents](#table-of-contents)
-* Need docs for this
-* The motor is a [TMC2209 stepper driver](https://www.trinamic.com/fileadmin/assets/Products/ICs_Documents/TMC2209_Datasheet_V103.pdf)
+* A separate GUI is used for MCR to save time. They do not need to see all the screens or press all the buttons, they just need to enter samples into our database
+* When switching pages, the switch happens immediately rather than waiting for the entire callback stack to occur. This is to allow another application to inherit these methods to use them easier.
+* A stackedWidget is used to prevent loading
+* There is no screen to change the internal settings of the kiosk because this would increase the attack surface
+* We allow a user to close the screen with q because they would not have any other way of closing the app since it is full screened
+* In debug mode, the user can move to the next screen with n because some screens have no buttons to advance
+* Each page has it's own file with functions to increase readability and make it incredibly easy to inherit and modify
