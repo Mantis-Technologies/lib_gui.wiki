@@ -79,3 +79,4 @@ GUI(debug=True).run()
 * We allow a user to close the screen with q because they would not have any other way of closing the app since it is full screened
 * In debug mode, the user can move to the next screen with n because some screens have no buttons to advance
 * Each page has it's own file with functions to increase readability and make it incredibly easy to inherit and modify
+* PyQt5 was used over Kivy and tkinter for several reasons. Tkinter looks terrible. Kivy looks better but it does not work well with the colors of our logo, and it is very hard to change even simple things. Even just rounded corners on Kivy is a pain to implement. Additionally, the initial GUI was already coded in PyQt5.
