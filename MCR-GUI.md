@@ -6,39 +6,18 @@
 * [Design Choices](#design-choices)
 
 # Short Description
-The purpose of this class is to provide an a GUI interface to allow for data upload of samples from MCR labs.
+The purpose of this class is to provide an a GUI interface to allow lab technicians at MCR Labs to be able to scan samples
 
 # Long Description
 * [Table of contents](#table-of-contents)
 
-This class creates a GUI using PyQt5 that allows a user to order and consequently test their sample.
+See the [long description of the GUI](https://github.com/Mantis-Technologies/lib_gui/wiki/GUI#long-description).
 
-The user interface is located in the [gui.ui](https://github.com/Mantis-Technologies/lib_gui/blob/master/lib_gui/gui.ui) file. This can be edited using the [PyQt5 designer](https://pypi.org/project/PyQt5Designer/).
+This GUI is merely a subclass of the GUI. There are a few minor differences for MCR Labs to speed up the process.
 
-This user interface is read into the GUI class located in the [gui.py](https://github.com/Mantis-Technologies/lib_gui/blob/master/lib_gui/gui.py) file.
-
-The user interface mainly uses a stackedWidget, which allows for multiple pages to be loaded at once. To keep track of which page is which index, an enum of Page is used in the [page.py](https://github.com/Mantis-Technologies/lib_gui/blob/master/lib_gui/page.py) file, where you can see all possible pages.
-
-The _switch_to_page function is integral to this class. It allows the switching between pages. PyQt5 is event driven. This means that if you have a callback to a function (for example, switch page and move rail to eject position), that callback will happen before the screen has changed. By calling the process events function in this method, we can avoid this issue.
-
-All pngs for the gui are located in the [pngs](https://github.com/Mantis-Technologies/lib_gui/tree/master/lib_gui/pngs) directory
-
-For each page, the associated functions with that page are located in the [pages](https://github.com/Mantis-Technologies/lib_gui/tree/master/lib_gui/pages) directory. This includes switching to that page, button clicking callbacks, etc. This is so that for the actual application, these methods can be easily inherited.
-
-The actions/shortcuts are located in [actions.py](https://github.com/Mantis-Technologies/lib_gui/blob/master/lib_gui/actions.py). These are just keyboard shortcuts that can be called at anytime. Mainly, to close the gui you can type q. To move to the next page (if you are in debug mode) you can press n. This was to avoid being stuck at the loading screen (which has no way of moving forward unless this method was inherited).
-
-The types of preparation for the sample are captured in [prep.py](https://github.com/Mantis-Technologies/lib_gui/blob/master/lib_gui/prep.py). For the normal GUI, all samples are ground by hand.
-
-For the page order itself:
-
-* Boot page: This is loaded by default. This is for when we have just booted and the system is calibrating
-* Start page: This is loaded after boot completes. This contains a single button - begin. Pressing this brings you to the confirmation page.
-* Confirmation page: The confirmation page is confirming whether or not a user is over 21. If yes, the user will move on to the order screen. If no, the user will move back to the start page
-* Order page: The user enters their order number and moves onto the next page load sample page. If the user cancels, they move back to the start page.
-* Load page: The user loads their sample. If they press finished loading, the scanning screen will load. If they press cancel, they will be moved back to the start.
-* Scanning page: The screen that indicates scanning is occuring. Once this is complete, the results screen will load
-* Results screen: This screen shows the results of the scan. Once the user presses complete, the user will be taken back to the start page
-* Error: The error screen
+* The order_id on the order page is changed to sample_id
+* The confirmation page is removed, as is the results page. The start page moves straight to the order page, and once the scan is complete you are moved again back to the order page.
+* The prep_combo_box is shown. This allows an MCR lab technician to pick how the sample was formed (typically: Ground by hand, mechanically ground, intact flower).
 
 # Usage
 * [Table of contents](#table-of-contents)
@@ -50,32 +29,28 @@ For the page order itself:
 * Press n to advance to the next screen if you are in debug mode
 
 Defaults:
-```lib_gui --gui```
+```lib_gui --mcr```
 
 With debug mode on:
-```lib_gui --gui --debug```
+```lib_gui --mcr --debug```
 
 ## From a script:
 
 Defaults:
 ```python
-from lib_gui import GUI
-GUI().run()
+from lib_gui import MCRGUI
+MCRGUI().run()
 ```
 
 With debug mode on:
 ```python
-from lib_gui import GUI
-GUI(debug=True).run()
+from lib_gui import MCRGUI
+MCRGUI(debug=True).run()
 ```
 
 
 # Design Choices
 * [Table of contents](#table-of-contents)
-* A separate GUI is used for MCR to save time. They do not need to see all the screens or press all the buttons, they just need to enter samples into our database
-* When switching pages, the switch happens immediately rather than waiting for the entire callback stack to occur. This is to allow another application to inherit these methods to use them easier.
-* A stackedWidget is used to prevent loading
-* There is no screen to change the internal settings of the kiosk because this would increase the attack surface
-* We allow a user to close the screen with q because they would not have any other way of closing the app since it is full screened
-* In debug mode, the user can move to the next screen with n because some screens have no buttons to advance
-* Each page has it's own file with functions to increase readability and make it incredibly easy to inherit and modify
+* Preparation combo box is shown since MCR Labs has many ways of preparing a sample, whereas the normal user for the GUI will always grind by hand.
+* Pages are removed to increase speed
+* See [Design Choices for the normal GUI](https://github.com/Mantis-Technologies/lib_gui/wiki/GUI#design-choices)
