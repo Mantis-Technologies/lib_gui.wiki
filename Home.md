@@ -2,7 +2,7 @@
 
 This package contains a GUI that is used for the kiosk. There are no backend functions associated with it, this is merely the front end
 
-* [GUI](https://github.com/Mantis-Technologies/lib_gui/wiki/Spectrometer)
+* [GUIs](https://github.com/Mantis-Technologies/lib_gui/wiki/GUIs)
 * [Installation](https://github.com/Mantis-Technologies/lib_gui/wiki/Installation)
 * [Testing](https://github.com/Mantis-Technologies/lib_gui/wiki/Testing)
 * [Development/Contributing](https://github.com/Mantis-Technologies/lib_gui/wiki/Development-Contributing)
