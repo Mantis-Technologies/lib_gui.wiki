@@ -4,7 +4,6 @@
 * [Long Description](#long-description)
 * [Usage](#usage)
 * [Design Choices](#design-choices)
-* [Hardware](#hardware)
 
 # Short Description
 The purpose of this class is to provide an a GUI interface to allow a user to test their sample
