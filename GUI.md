@@ -7,7 +7,7 @@
 * [Hardware](#hardware)
 
 # Short Description
-The purpose of this class is to provide an API to move the motor to any reference pin point. It inherits from the [Motor](https://github.com/Mantis-Technologies/lib_raspi/wiki/Motor) class.
+The purpose of this class is to provide an a GUI interface to allow a user to test their sample
 
 # Long Description
 * [Table of contents](#table-of-contents)
