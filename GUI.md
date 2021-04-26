@@ -12,6 +12,10 @@ The purpose of this class is to provide an a GUI interface to allow a user to te
 # Long Description
 * [Table of contents](#table-of-contents)
 
+This class creates a GUI using PyQt5 that allows a user to order and consequently test their sample.
+
+The user interface is located in the [gui.ui](https://github.com/Mantis-Technologies/lib_gui/blob/master/lib_gui/gui.ui) file. This can be edited using the [PyQt5 designer](https://pypi.org/project/PyQt5Designer/)
+
 Along the rail that the motor moves along, there are several pin ins that serve as reference points. When the motor is moving, as it passes these pin ins, we will know where the motor is. The purpose of this class is to provide an API to move the motor to any reference pin point. It inherits from the [Motor](https://github.com/Mantis-Technologies/lib_raspi/wiki/Motor) class.
 
 There are two main functions in this class. The first is called upon initialization, and determine the pin positions. The determine_pin_positions function works as follows:
