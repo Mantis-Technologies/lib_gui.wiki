@@ -14,7 +14,7 @@ pip3 install wheel
 python3 setup.py develop
 pip3 uninstall PyQt5
 sudo apt-get remove python3-pyqt5
-sudo apt-get install python3-pyqt5
+sudo apt-get install -y python3-pyqt5
 # Copy installation files from /usr/local/lib/python3.x/dist-packages/ to 
 # env/lib/python3.x/site-packages/
 ```
