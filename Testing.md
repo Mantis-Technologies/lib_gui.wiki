@@ -1,7 +1,5 @@
 [Home](https://github.com/Mantis-Technologies/lib_gui/wiki)
 
-Activate python environment
-
 ```cd lib_gui```
 
 To run all tests:
