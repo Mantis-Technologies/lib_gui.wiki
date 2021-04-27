@@ -10,6 +10,7 @@ After activating your python environment:
 ```bash
 git clone https://github.com/Mantis-Technologies/lib_gui.git
 cd lib_gui
+pip3 install wheel
 python3 setup.py develop
 pip3 uninstall PyQt5
 sudo apt-get remove python3-pyqt5
