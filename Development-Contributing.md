@@ -1,4 +1,4 @@
-[Home](https://github.com/Mantis-Technologies/lib_raspi/wiki)
+[Home](https://github.com/Mantis-Technologies/lib_gui/wiki)
 
 1. Fork it! (or if you are a contributor, clone it)
 2. Create your feature branch: `git checkout -b my-new-feature`
