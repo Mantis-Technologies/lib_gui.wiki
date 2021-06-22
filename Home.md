@@ -5,7 +5,7 @@ This package contains a GUI that is used for the kiosk. There are no backend fun
 Modules contained within this package:
 
 * [GUI](https://github.com/Mantis-Technologies/lib_gui/wiki/GUI): The standard GUI for controlling the Kiosk
-* [MCR GUI](https://github.com/Mantis-Technologies/lib_gui/wiki/MCR-GUI): The GUI that is used when testing with MCR Labs
+* [Lab GUI](https://github.com/Mantis-Technologies/lib_gui/wiki/Lab-GUI): The GUI that is used when testing with MCR Labs
 
 Other sections:
 
