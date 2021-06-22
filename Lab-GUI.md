@@ -29,28 +29,29 @@ This GUI is merely a subclass of the GUI. There are a few minor differences for 
 * Press n to advance to the next screen if you are in debug mode
 
 Defaults:
-```lib_gui --mcr```
+```lib_gui --lab```
 
 With debug mode on:
-```lib_gui --mcr --debug```
+```lib_gui --lab --debug```
 
 ## From a script:
 
 Defaults:
 ```python
-from lib_gui import MCRGUI
-MCRGUI().run()
+from lib_gui import LabGUI
+LabGUI().run()
 ```
 
 With debug mode on:
 ```python
-from lib_gui import MCRGUI
-MCRGUI(debug=True).run()
+from lib_gui import LabGUI
+LabGUI(debug=True).run()
 ```
 
 
 # Design Choices
 * [Table of contents](#table-of-contents)
-* Preparation combo box is shown since MCR Labs has many ways of preparing a sample, whereas the normal user for the GUI will always grind by hand.
+* Preparation combo box is shown since Labs has many ways of preparing a sample, whereas the normal user for the GUI will always grind by hand.
+* Notes are also shown, just in case we need to record something about a sample
 * Pages are removed to increase speed
 * See [Design Choices for the normal GUI](https://github.com/Mantis-Technologies/lib_gui/wiki/GUI#design-choices)
